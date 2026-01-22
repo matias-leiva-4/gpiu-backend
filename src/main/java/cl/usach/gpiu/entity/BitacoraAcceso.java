@@ -40,25 +40,25 @@ public class BitacoraAcceso {
     // Relación R18 - BitacoraAcceso puede referenciar a Usuario
     // Quién realizó la acción
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_usuario", referencedColumnName = "id_usuario")
+    @JoinColumn(name = "id_usuario", referencedColumnName = "id")
     private Usuario usuario;
 
     // Relación R18 - BitacoraAcceso puede referenciar a PIU
     // Desde qué PIU se realizó la acción (opcional)
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_piu", referencedColumnName = "id_piu")
+    @JoinColumn(name = "id_piu", referencedColumnName = "id")
     private PIU piu;
 
     // Relación R18 - BitacoraAcceso puede referenciar a Contenido
     // Qué contenido fue consultado o modificado (opcional)
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_contenido", referencedColumnName = "id_contenido")
+    @JoinColumn(name = "id_contenido", referencedColumnName = "id")
     private Contenido contenido;
 
     // Relación R18 - BitacoraAcceso puede referenciar a Ruta
     // Qué ruta fue generada (opcional)
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_ruta", referencedColumnName = "id_ruta")
+    @JoinColumn(name = "id_ruta", referencedColumnName = "id")
     private Ruta ruta;
 
     @Column(name = "fecha_hora", nullable = false)
@@ -244,10 +244,10 @@ public class BitacoraAcceso {
         sb.append(this.tipoAccion).append(" - ");
         sb.append(this.resultado);
         if (this.usuario != null) {
-            sb.append(" (Usuario: ").append(this.usuario.getIdUsuario()).append(")");
+            sb.append(" (Usuario: ").append(this.usuario.getId()).append(")");
         }
         if (this.piu != null) {
-            sb.append(" (PIU: ").append(this.piu.getIdPiu()).append(")");
+            sb.append(" (PIU: ").append(this.piu.getId()).append(")");
         }
         return sb.toString();
     }

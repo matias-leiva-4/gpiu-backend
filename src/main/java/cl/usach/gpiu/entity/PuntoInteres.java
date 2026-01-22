@@ -70,13 +70,13 @@ public class PuntoInteres {
     /**
      * Latitud geográfica del punto (coordenada GPS)
      */
-    @Column(precision = 10, scale = 7)
+    @Column(nullable = false)
     private BigDecimal latitud;
 
     /**
      * Longitud geográfica del punto (coordenada GPS)
      */
-    @Column(precision = 10, scale = 7)
+    @Column(nullable = false)
     private BigDecimal longitud;
 
     /**

@@ -50,10 +50,10 @@ public class Edificio {
     private Integer numeroPisos;
 
     // Coordenadas del edificio
-    @Column(precision = 10, scale = 8)
+    @Column(nullable = false)
     private Double latitud;
 
-    @Column(precision = 11, scale = 8)
+    @Column(nullable = false)
     private Double longitud;
 
     @Column(nullable = false)

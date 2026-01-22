@@ -63,7 +63,7 @@ public class Ruta {
      * Distancia estimada de la ruta en metros
      */
     @PositiveOrZero(message = "La distancia debe ser positiva o cero")
-    @Column(precision = 10, scale = 2)
+    @Column(nullable = false)
     private BigDecimal distanciaMetros;
 
     /**

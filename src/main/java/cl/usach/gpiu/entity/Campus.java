@@ -49,10 +49,10 @@ public class Campus {
     private String descripcion;
 
     // Coordenadas geográficas del centro del campus
-    @Column(precision = 10, scale = 8)
+    @Column(nullable = false)
     private Double latitud;
 
-    @Column(precision = 11, scale = 8)
+    @Column(nullable = false)
     private Double longitud;
 
     @Column(nullable = false)

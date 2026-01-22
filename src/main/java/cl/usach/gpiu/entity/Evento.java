@@ -1,5 +1,7 @@
 package cl.usach.gpiu.entity;
 
+import cl.usach.gpiu.enums.EstadoContenido;
+import cl.usach.gpiu.enums.TipoContenido;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -25,6 +27,7 @@ import java.time.LocalDateTime;
  */
 @Entity
 @Table(name = "evento")
+@DiscriminatorValue("EVENTO")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -67,7 +70,7 @@ public class Evento extends Contenido {
     // Relación R5 - Evento se realiza en Sala (0..1)
     // Un evento puede tener una sala asociada donde se realiza presencialmente
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_sala", referencedColumnName = "id_sala")
+    @JoinColumn(name = "id_sala", referencedColumnName = "id")
     private Sala sala;
 
     // Constructor personalizado para facilitar la creación
@@ -76,14 +79,12 @@ public class Evento extends Contenido {
         super();
         this.setTitulo(titulo);
         this.setCuerpo(cuerpo);
-        this.setCategoria(categoria);
-        this.setTipo("Evento");
-        this.setEstado("Borrador");
-        this.setUnidadResponsable(unidadResponsable);
+        this.setTipo(TipoContenido.EVENTO);
+        this.setEstado(EstadoContenido.BORRADOR);
+        this.setUnidadOrganizacional(unidadResponsable);
         this.fecha = fecha;
         this.tipoEvento = tipoEvento;
         this.requiereInscripcion = false;
-        this.setFechaCreacion(LocalDateTime.now());
     }
 
     /**
@@ -168,7 +169,17 @@ public class Evento extends Contenido {
      */
     public String getUbicacionCompleta() {
         if (this.sala != null) {
-            return this.sala.getUbicacionCompleta();
+            StringBuilder ubicacion = new StringBuilder();
+
+            // Agregar código de la sala
+            ubicacion.append(sala.getCodigoCompleto());
+
+            // Agregar dirección del edificio si existe
+            if (sala.getEdificio() != null && sala.getEdificio().getDireccion() != null) {
+                ubicacion.append(", ").append(sala.getEdificio().getDireccion());
+            }
+
+            return ubicacion.toString();
         }
         return "Ubicación no especificada";
     }

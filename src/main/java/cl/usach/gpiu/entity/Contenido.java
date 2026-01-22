@@ -18,8 +18,8 @@ import java.util.List;
 
 /**
  * Entidad que representa contenido institucional publicable en el GPIU.
- * Puede ser: noticia, evento, proceso administrativo, información general, etc.
- * El contenido pasa por un flujo de validación antes de ser publicado.
+ * Puede ser: noticia, evento, proceso administrativo, informaciÃ³n general, etc.
+ * El contenido pasa por un flujo de validaciÃ³n antes de ser publicado.
  */
 @Entity
 @Table(name = "contenidos", indexes = {
@@ -29,6 +29,8 @@ import java.util.List;
         @Index(name = "idx_contenido_unidad", columnList = "unidad_organizacional_id"),
         @Index(name = "idx_contenido_vigencia", columnList = "fecha_inicio_vigencia, fecha_fin_vigencia")
 })
+@Inheritance(strategy = InheritanceType.JOINED)
+@DiscriminatorColumn(name = "tipo_entidad", discriminatorType = DiscriminatorType.STRING)
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -40,9 +42,9 @@ public class Contenido {
     private Long id;
 
     /**
-     * Título del contenido
+     * TÃ­tulo del contenido
      */
-    @NotBlank(message = "El título del contenido es obligatorio")
+    @NotBlank(message = "El tÃ­tulo del contenido es obligatorio")
     @Column(nullable = false, length = 255)
     private String titulo;
 
@@ -67,7 +69,7 @@ public class Contenido {
     private TipoContenido tipo;
 
     /**
-     * Estado del contenido en el flujo de validación
+     * Estado del contenido en el flujo de validaciÃ³n
      */
     @NotNull(message = "El estado del contenido es obligatorio")
     @Enumerated(EnumType.STRING)
@@ -88,7 +90,7 @@ public class Contenido {
     private LocalDateTime fechaFinVigencia;
 
     /**
-     * Fecha de publicación del contenido
+     * Fecha de publicaciÃ³n del contenido
      */
     @Column(name = "fecha_publicacion")
     private LocalDateTime fechaPublicacion;
@@ -100,7 +102,7 @@ public class Contenido {
     private String imagenUrl;
 
     /**
-     * URLs de imágenes adicionales separadas por comas
+     * URLs de imÃ¡genes adicionales separadas por comas
      */
     @Column(name = "imagenes_adicionales", length = 2000)
     private String imagenesAdicionales;
@@ -112,7 +114,7 @@ public class Contenido {
     private String archivosAdjuntos;
 
     /**
-     * Etiquetas del contenido separadas por comas (para búsqueda y filtrado)
+     * Etiquetas del contenido separadas por comas (para bÃºsqueda y filtrado)
      */
     @Column(length = 500)
     private String etiquetas;
@@ -132,7 +134,7 @@ public class Contenido {
     private Boolean permiteComentarios = false;
 
     /**
-     * Número de vistas del contenido
+     * NÃºmero de vistas del contenido
      */
     @Column(nullable = false)
     @Builder.Default
@@ -147,20 +149,20 @@ public class Contenido {
     private Usuario creador;
 
     /**
-     * Usuario que validó el contenido (aprobó o rechazó)
+     * Usuario que validÃ³ el contenido (aprobÃ³ o rechazÃ³)
      */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "validador_id")
     private Usuario validador;
 
     /**
-     * Fecha de validación del contenido
+     * Fecha de validaciÃ³n del contenido
      */
     @Column(name = "fecha_validacion")
     private LocalDateTime fechaValidacion;
 
     /**
-     * Comentarios del validador (razón de aprobación o rechazo)
+     * Comentarios del validador (razÃ³n de aprobaciÃ³n o rechazo)
      */
     @Column(name = "comentarios_validacion", length = 1000)
     private String comentariosValidacion;
@@ -174,13 +176,6 @@ public class Contenido {
     private UnidadOrganizacional unidadOrganizacional;
 
     /**
-     * Lista de eventos asociados a este contenido
-     */
-    @OneToMany(mappedBy = "contenido", cascade = CascadeType.ALL)
-    @Builder.Default
-    private List<Evento> eventos = new ArrayList<>();
-
-    /**
      * Fecha y hora de creación del registro
      */
     @CreationTimestamp
@@ -188,36 +183,36 @@ public class Contenido {
     private LocalDateTime fechaCreacion;
 
     /**
-     * Fecha y hora de última actualización del registro
+     * Fecha y hora de Ãºltima actualizaciÃ³n del registro
      */
     @UpdateTimestamp
     @Column
     private LocalDateTime fechaActualizacion;
 
-    // ==================== MÉTODOS AUXILIARES ====================
+    // ==================== MÃ‰TODOS AUXILIARES ====================
 
     /**
-     * Verifica si el contenido está publicado.
+     * Verifica si el contenido estÃ¡ publicado.
      *
-     * @return true si está publicado, false en caso contrario
+     * @return true si estÃ¡ publicado, false en caso contrario
      */
     public boolean estaPublicado() {
         return EstadoContenido.PUBLICADO.equals(estado);
     }
 
     /**
-     * Verifica si el contenido está en borrador.
+     * Verifica si el contenido estÃ¡ en borrador.
      *
-     * @return true si está en borrador, false en caso contrario
+     * @return true si estÃ¡ en borrador, false en caso contrario
      */
     public boolean esBorrador() {
         return EstadoContenido.BORRADOR.equals(estado);
     }
 
     /**
-     * Verifica si el contenido está en revisión.
+     * Verifica si el contenido estÃ¡ en revisiÃ³n.
      *
-     * @return true si está en revisión, false en caso contrario
+     * @return true si estÃ¡ en revisiÃ³n, false en caso contrario
      */
     public boolean estaEnRevision() {
         return EstadoContenido.EN_REVISION.equals(estado);
@@ -242,9 +237,9 @@ public class Contenido {
     }
 
     /**
-     * Verifica si el contenido está vigente (dentro del período de vigencia).
+     * Verifica si el contenido estÃ¡ vigente (dentro del perÃ­odo de vigencia).
      *
-     * @return true si está vigente, false en caso contrario
+     * @return true si estÃ¡ vigente, false en caso contrario
      */
     public boolean estaVigente() {
         LocalDateTime ahora = LocalDateTime.now();
@@ -270,7 +265,7 @@ public class Contenido {
     }
 
     /**
-     * Envía el contenido a revisión.
+     * EnvÃ­a el contenido a revisiÃ³n.
      */
     public void enviarARevision() {
         if (esBorrador() || fueRechazado()) {
@@ -332,9 +327,9 @@ public class Contenido {
     }
 
     /**
-     * Verifica si el contenido tiene imágenes adicionales.
+     * Verifica si el contenido tiene imÃ¡genes adicionales.
      *
-     * @return true si tiene imágenes adicionales, false en caso contrario
+     * @return true si tiene imÃ¡genes adicionales, false en caso contrario
      */
     public boolean tieneImagenesAdicionales() {
         return imagenesAdicionales != null && !imagenesAdicionales.isBlank();
@@ -362,7 +357,7 @@ public class Contenido {
     }
 
     /**
-     * Verifica si el contenido tiene una etiqueta específica.
+     * Verifica si el contenido tiene una etiqueta especÃ­fica.
      *
      * @param etiqueta Etiqueta a verificar
      * @return true si tiene la etiqueta, false en caso contrario
@@ -370,19 +365,6 @@ public class Contenido {
     public boolean tieneEtiqueta(String etiqueta) {
         return getEtiquetasLista().stream()
                 .anyMatch(e -> e.trim().equalsIgnoreCase(etiqueta.trim()));
-    }
-
-    /**
-     * Agrega un evento asociado a este contenido.
-     *
-     * @param evento Evento a agregar
-     */
-    public void agregarEvento(Evento evento) {
-        if (eventos == null) {
-            eventos = new ArrayList<>();
-        }
-        eventos.add(evento);
-        evento.setContenido(this);
     }
 
     @Override
